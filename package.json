@@ -1,0 +1,1 @@
+{"name":"assistive-story-companion","private":true,"type":"module","scripts":{"start":"node --env-file-if-exists=.env server.js","dev":"npm start","test":"node --test"},"engines":{"node":">=22.9"},"dependencies":{"esbuild":"^0.25.12","react":"^18.3.1","react-dom":"^18.3.1"}}

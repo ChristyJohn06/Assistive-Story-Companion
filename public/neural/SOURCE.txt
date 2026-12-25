@@ -1,0 +1,8 @@
+Neural Malayalam speech: Rhasspy Piper Meera (ml_IN, medium).
+Model files: https://huggingface.co/rhasspy/piper-voices/tree/main/ml/ml_IN/meera/medium
+Model repository lists MIT; see included model card for dataset terms.
+ONNX Runtime Web 1.18.0, Microsoft, MIT: https://github.com/microsoft/onnxruntime
+Piper phonemizer WebAssembly, @diffusionstudio/piper-wasm 1.0.0: https://github.com/diffusion-studio/piper-wasm
+Piper upstream: https://github.com/rhasspy/piper
+eSpeak NG upstream: https://github.com/espeak-ng/espeak-ng (GPL-3.0-or-later).
+Before commercial distribution, review the underlying voice training dataset's terms.

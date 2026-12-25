@@ -1,0 +1,9 @@
+The independent speech engine eSpeak NG is distributed under GPL-3.0-or-later.
+The unmodified JavaScript and WASM were obtained from npm espeak-ng 1.0.2.
+Package: https://www.npmjs.com/package/espeak-ng/v/1.0.2
+Original package: https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz
+Source package repository (published commit):
+https://github.com/ianmarmour/espeak-ng.js/tree/eec88dbcc1482b1a03a76cf9d2025a0acde8982e
+Upstream engine source: https://github.com/espeak-ng/espeak-ng
+The package author's original compilation instructions are included in BUILD.md.
+The GPL license text is included in LICENSE.txt.

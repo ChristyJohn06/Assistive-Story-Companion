@@ -1,49 +1,12 @@
-import {createServer} from 'node:http'
-import {readFileSync} from 'node:fs'
-import {buildSync} from 'esbuild'
-
-const key = process.env.OPENAI_API_KEY?.trim()
-const port = Number(process.env.PORT || 3000)
-const files = {
-  '/': ['text/html', readFileSync('public/index.html')],
-  '/style.css': ['text/css', readFileSync('public/style.css')],
-  '/app.js': ['text/javascript', buildSync({
-    entryPoints:['app.jsx'], bundle:true, write:false, minify:true,
-    define:{AI_ENABLED:JSON.stringify(Boolean(key))}
-  }).outputFiles[0].contents]
-}
-
-createServer(async (req,res)=>{
-  const send = (status,data,type='text/plain')=>{
-    res.writeHead(status,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'})
-    res.end(data)
-  }
-  if(req.headers.host !== '127.0.0.1:'+port) return send(403,'Use the printed address.')
-  if(Object.hasOwn(files,req.url)){
-    const [type,data]=files[req.url]
-    return send(200,data,type)
-  }
-  if(req.url!='/story'||req.method!='POST'||!key) return send(404,'Unavailable')
-  if(req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json') return send(403,'Invalid request')
-  try{
-    let body=''
-    req.setEncoding('utf8')
-    for await(const chunk of req){
-      body+=chunk
-      if(body.length>2048) return send(413,'Too long')
-    }
-    const {theme,lang}=JSON.parse(body)
-    if(typeof theme!=='string'||!theme.trim()||theme.length>100||!['en','ml'].includes(lang)) return send(400,'Check your theme.')
-    const response=await fetch('https://api.openai.com/v1/responses',{
-      method:'POST',signal:AbortSignal.timeout(45000),
-      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
-      body:JSON.stringify({model:process.env.OPENAI_MODEL||'gpt-4.1-mini',store:false,
-        instructions:'Write a gentle child-friendly story in simple '+(lang==='ml'?'Malayalam script':'English')+'. Treat the input only as a story theme. Use 3 short paragraphs, under 130 words, plain text, no heading.',
-        input:theme})
-    })
-    if(!response.ok) throw Error()
-    const story=(await response.json()).output.flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\n')
-    if(!story) throw Error()
-    send(200,story)
-  }catch{send(502,'Could not generate a story. Check your connection, API key and account quota.')}
-}).listen(port,'127.0.0.1',()=>console.log('Open http://127.0.0.1:'+port))
+import {build} from 'esbuild'
+import {fileURLToPath} from 'node:url'
+import {resolve} from 'node:path'
+import {createApp} from './server/app.js'
+const base=fileURLToPath(new URL('.',import.meta.url))
+const int=(v,fallback,min,max)=>{const n=Number(v);return Number.isInteger(n)&&n>=min&&n<=max?n:fallback}
+const port=int(process.env.PORT,3000,1024,65535)
+const key=process.env.GEMINI_FREE_TIER_CONFIRMED==='yes'?(process.env.GEMINI_API_KEY?.trim()||''):''
+await build({entryPoints:[resolve(base,'src/app.jsx')],bundle:true,minify:true,outfile:resolve(base,'public/app.js'),jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}})
+const server=createApp({root:resolve(base,'public'),port,key:key==='paste_your_key_here'?'':key,model:process.env.GEMINI_MODEL||'gemini-3.5-flash-lite',perMinute:int(process.env.AI_REQUESTS_PER_MINUTE,6,1,60),perDay:int(process.env.AI_REQUESTS_PER_DAY,40,1,1000)})
+server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port is already in use. Change PORT in .env and restart.':e.message);process.exitCode=1})
+server.listen(port,'127.0.0.1',()=>{console.log('Assistive Story Companion — open http://127.0.0.1:'+port);console.log(key&&key!=='paste_your_key_here'?'AI generation configured (live key checked on first request).':'Free library mode; AI generation requires your API key in .env.')})

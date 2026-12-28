@@ -1,21 +1,45 @@
-# Assistive Story Companion — Storybook Edition
+# Assistive Story Companion
 
-![Version](https://img.shields.io/badge/Version-2.0-blue)
-![React](https://img.shields.io/badge/Frontend-React.js-61DAFB)
-![Node.js](https://img.shields.io/badge/Backend-Node.js-339933)
-![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4)
-![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Malayalam-orange)
-![Accessibility](https://img.shields.io/badge/Accessibility-Supported-green)
+Read a story in English, switch to മലയാളം, and listen at your own pace. Parents and teachers can use the same story for bedtime reading, vocabulary practice or a short comprehension quiz.
 
-## Overview
+[Run the web app](#getting-started) · [Explore the paid skill](#agensi-publication) · [View screenshots](docs/screenshots/)
 
-Assistive Story Companion is an AI-powered bilingual storytelling and reading application designed to provide an engaging, accessible and interactive storybook experience.
+## Storybook Edition
 
-Built using React.js, Node.js and Google Gemini AI, the application combines a curated story library, personalized AI-generated stories, bilingual voice narration, comprehension activities and customizable reading controls.
+This repository contains the **React and Node.js web app**. Its 39 bilingual stories work without an API key. Configure Google Gemini to generate new stories from a theme.
 
-The platform supports English and Malayalam, making storytelling more accessible to readers with different language preferences and reading needs.
+| Discover stories | Read in Malayalam |
+| --- | --- |
+| ![English library with category filters and story cards](Preview.png) | ![The lost feather in Malayalam with narration controls](docs/screenshots/storybook-malayalam.png) |
 
-## Key Features
+Try opening **The lost feather** under **Little birds**. Select **മലയാളം** to read the same story in Malayalam, then use the playback controls to hear it aloud.
+
+## Agensi publication
+
+**Assistive Story Companion – English & Malayalam** by Christy John  
+Published on Agensi in December 2026 · Version 1.0 · US$23.99 one-time purchase at launch
+
+[Search Agensi for Assistive Story Companion](https://www.agensi.io/skills?q=Assistive+Story+Companion)
+
+![Agensi cover showing The lost feather in the bilingual reader](docs/screenshots/01-Agensi-Cover.png)
+
+The paid skill runs in a compatible AI agent. It includes 41 bilingual stories and can create a story around a child's interests, retell it with a different ending, or add vocabulary exercises and questions.
+
+> Write a short story for a seven-year-old about an elephant who loves to paint. Give me the English and Malayalam versions, then ask three questions about the story.
+
+For a downloadable HTML reader, use an agent with Python 3.9+ and file creation enabled. The exported reader supports offline synthetic narration, adjustable text size, playback speed and night mode. Each language can contain up to 4,000 characters including the title. An adult should review generated stories before sharing them with children.
+
+**The paid skill is distributed separately through Agensi.** This repository includes its public previews only. The skill package, instructions and reader generator remain private.
+
+### Agensi reader gallery
+
+| English | Malayalam |
+| --- | --- |
+| ![The lost feather in English](docs/screenshots/02-Reader-English.png) | ![The same story in Malayalam](docs/screenshots/03-Reader-Malayalam.png) |
+
+[Offline narration](docs/screenshots/04-Reader-Narration.png) · [Night mode](docs/screenshots/05-Reader-Night.png) · [Reading quiz](docs/screenshots/06-Reader-Quiz.png)
+
+## Storybook Edition features
 
 ### Bilingual Story Library
 
@@ -348,7 +372,7 @@ Users should avoid submitting personal or sensitive information.
 
 AI-generated stories may contain inaccuracies or inappropriate content despite safety controls. Adult review is recommended.
 
-## Current Project Status
+## Web app status
 
 Version 2.0 — Storybook Edition
 
@@ -375,12 +399,9 @@ The current version is not a publicly hosted production service.
 - Expanded story collections.
 - Enhanced voice narration.
 - Advanced personalization.
-- Agent skill and external platform integration.
 - Production-level security and usage management.
 
-## Commercial Integration
-
-Assistive Story Companion is designed to support future integration opportunities with storytelling platforms, educational applications, accessibility solutions and AI-powered services.
+## Web app integration
 
 Commercial deployment and distribution require prior verification of third-party licensing, AI provider terms, privacy requirements and child-safety safeguards.
 
@@ -424,7 +445,3 @@ Software Developer | Full Stack Development | Artificial Intelligence
 
 - GitHub: https://github.com/ChristyJohn06
 - Portfolio: https://christyjohn06.github.io/
-
----
-
-**Assistive Story Companion — Making storytelling more accessible, interactive and multilingual through technology.**

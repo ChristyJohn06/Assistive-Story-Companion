@@ -19,7 +19,7 @@ Try opening **The lost feather** under **Little birds**. Select **മലയാ�
 **Assistive Story Companion – English & Malayalam** by Christy John  
 Published on Agensi in December 2026 · Version 1.0 · US$23.99 one-time purchase at launch
 
-[Search Agensi for Assistive Story Companion](https://www.agensi.io/skills?q=Assistive+Story+Companion)
+[View Assistive Story Companion on Agensi](https://www.agensi.io/skills/assistive-story-companion-english-malayalam)
 
 ![Agensi cover showing The lost feather in the bilingual reader](docs/screenshots/01-Agensi-Cover.png)
 

@@ -4,6 +4,12 @@ Read a story in English, switch to മലയാളം, and listen at your own pa
 
 [Run the web app](#getting-started) · [Explore the paid skill](#agensi-publication) · [View screenshots](docs/screenshots/)
 
+## Project background and acknowledgements
+
+My teammates and I developed the original Assistive Story Companion for Buds School, Dhoni, as a group project during our MCA. I’m grateful to them for their contributions to that first version.
+
+After the academic project ended, I independently upgraded the application and developed the commercial AI agent skill. I published the skill on Agensi in December 2026.
+
 ## Storybook Edition
 
 This repository contains the **React and Node.js web app**. Its 39 bilingual stories work without an API key. Configure Google Gemini to generate new stories from a theme.
